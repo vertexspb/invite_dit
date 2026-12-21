@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний корпоратив ДИТ · АО «ВЕРТЕКС»</title>
+<meta name="description" content="25 декабря 2026, 14:00. Дресс-код: новогодний костюм. Беспроигрышная лотерея для всех в костюмах.">
+<meta name="theme-color" content="#05100c">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="garland" aria-hidden="true"></div>
+<div class="ornaments" aria-hidden="true"><span class="orn"></span><span class="orn"></span><span class="orn"></span><span class="orn"></span><span class="orn"></span><span class="orn"></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <!-- сюда можно поставить логотип: <img src="logo.svg" alt=""> вместо буквы V -->
+      V
+      <svg class="hat" viewBox="0 0 40 34"><path d="M4 26 C8 10 20 2 32 6 L28 26 Z" fill="#e5484d"/><circle cx="33" cy="6" r="4.5" fill="#f4f8ff"/><rect x="1" y="24" width="32" height="8" rx="4" fill="#f4f8ff"/></svg>
+    </span>
+    <span class="brand-name">ВЕРТЕКС <span class="muted">/ ДИТ</span></span>
+  </div>
+  <span class="status"><span class="dot"></span>ny-2027 · online</span>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="tree" viewBox="0 0 200 232" role="img" aria-label="Новогодняя ёлка">
+      <polygon class="t1" points="100,100 26,190 174,190"/>
+      <polygon class="t2" points="100,60 42,138 158,138"/>
+      <polygon class="t3" points="100,30 60,92 140,92"/>
+      <text class="code" x="100" y="170" text-anchor="middle">&lt;/&gt;</text>
+      <path class="tinsel" d="M66 82 Q100 98 134 78"/>
+      <path class="tinsel" d="M52 126 Q100 146 150 120"/>
+      <path class="tinsel" d="M38 178 Q100 200 164 172"/>
+      <g>
+        <circle class="lt" cx="76" cy="87" r="4"/><circle class="lt" cx="100" cy="91" r="4"/><circle class="lt" cx="124" cy="84" r="4"/>
+        <circle class="lt" cx="64" cy="131" r="4.5"/><circle class="lt" cx="88" cy="138" r="4.5"/><circle class="lt" cx="114" cy="137" r="4.5"/><circle class="lt" cx="138" cy="127" r="4.5"/>
+        <circle class="lt" cx="52" cy="183" r="5"/><circle class="lt" cx="78" cy="190" r="5"/><circle class="lt" cx="124" cy="189" r="5"/><circle class="lt" cx="150" cy="180" r="5"/>
+      </g>
+      <rect class="trunk" x="90" y="190" width="20" height="22" rx="2"/>
+      <ellipse class="drift" cx="100" cy="216" rx="92" ry="12"/>
+      <rect class="gift1" x="40" y="194" width="30" height="22" rx="3"/><rect class="ribbon" x="52" y="194" width="6" height="22"/>
+      <rect class="gift2" x="130" y="199" width="26" height="18" rx="3"/><rect class="ribbon" x="140" y="199" width="6" height="18"/>
+      <polygon class="star" points="100,6 105,17 117,18 108,26 111,38 100,32 89,38 92,26 83,18 95,17"/>
+    </svg>
+    <p class="pill-ny">❄ С наступающим 2027! ❄</p>
+    <p class="eyebrow">// приглашение.html</p>
+    <h1>Новогодний<br><span class="grad">корпоратив ДИТ</span></h1>
+    <p class="lead">Встречаемся <b>25&nbsp;декабря 2026 года в&nbsp;14:00</b> — очень ждём каждого из&nbsp;вас, чтобы зарядиться праздничным настроением.</p>
+
+    <div class="terminal" role="img" aria-label="Терминал: 25 декабря 2026, 14:00, дресс-код — новогодний костюм, беспроигрышная лотерея">
+      <div class="term-bar"><i></i><i></i><i></i><span>dit@vertex: ~/new-year</span></div>
+      <pre class="term-body" id="term"></pre>
+    </div>
+
+    <div class="countdown" id="countdown" aria-live="off">
+      <div class="cd"><b id="cd-d">--</b><span>дней</span></div>
+      <div class="cd"><b id="cd-h">--</b><span>часов</span></div>
+      <div class="cd"><b id="cd-m">--</b><span>минут</span></div>
+      <div class="cd"><b id="cd-s">--</b><span>секунд</span></div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#rsvp">Подтвердить участие <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="invite.ics" download>＋ В календарь</a>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">❄ 🎄 ❄</div>
+
+  <!-- DRESS CODE -->
+  <section class="dress" id="dress">
+    <div class="dress-head">
+      <span class="badge-warn">REQUIRED</span>
+      <h2>Дресс-код: новогодний костюм</h2>
+      <p>Доставайте мишуру, ушки, маски или продумывайте полноценный образ.</p>
+    </div>
+
+    <div class="levels">
+      <article class="lvl"><span class="lvl-n">lvl 1</span><span class="lvl-ico" aria-hidden="true">✨</span><h3>Мишура</h3><p>Минимальный патч. Уже засчитывается.</p></article>
+      <article class="lvl"><span class="lvl-n">lvl 2</span><span class="lvl-ico" aria-hidden="true">🦌</span><h3>Ушки и рожки</h3><p>Стабильный релиз праздничного настроения.</p></article>
+      <article class="lvl"><span class="lvl-n">lvl 3</span><span class="lvl-ico" aria-hidden="true">🎭</span><h3>Маска</h3><p>Режим инкогнито, но все всё равно узнают.</p></article>
+      <article class="lvl lvl-max"><span class="lvl-n">lvl 99</span><span class="lvl-ico" aria-hidden="true">🎅</span><h3>Полный образ</h3><p>Major-версия. Дед Мороз, Снегурочка, ёлка — без ограничений.</p></article>
+    </div>
+
+    <div class="lottery">
+      <span class="lottery-ico" aria-hidden="true">🎁</span>
+      <div>
+        <h3>Беспроигрышная лотерея</h3>
+        <p>Для всех, кто придёт в костюме, проведём лотерею с классными подарками. Костюм = билет. Проигравших нет — это не баг, это фича.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <div class="panel">
+      <p class="eyebrow">// POST /api/rsvp</p>
+      <h2>Ты с нами?</h2>
+      <p class="muted">Ответ уйдёт организатору напрямую. Займёт 20 секунд.</p>
+
+      <form id="rsvp-form" novalidate>
+        <div class="field">
+          <label for="f-name">Фамилия и имя <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="Иванов Иван">
+        </div>
+        <div class="field">
+          <label for="f-dept">Отдел / управление</label>
+          <input id="f-dept" name="dept" type="text" maxlength="100" placeholder="Например, отдел эксплуатации">
+        </div>
+
+        <fieldset class="field">
+          <legend>Придёшь? <span class="req">*</span></legend>
+          <div class="seg">
+            <label><input type="radio" name="attend" value="yes" required><span>✅ Приду</span></label>
+            <label><input type="radio" name="attend" value="maybe"><span>🤔 Пока не знаю</span></label>
+            <label><input type="radio" name="attend" value="no"><span>❌ Не смогу</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-comment">Комментарий</label>
+          <textarea id="f-comment" name="comment" rows="3" maxlength="500" placeholder="Пожелания, вопросы, идеи для праздника"></textarea>
+        </div>
+
+        <!-- антиспам: поле скрыто от людей -->
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="fallback" id="fallback" hidden>
+          <p><b>План Б:</b> скопируй текст и отправь организатору в Mattermost.</p>
+          <pre class="mono" id="fallback-text"></pre>
+          <div class="fallback-btns">
+            <button class="btn btn-ghost" type="button" id="fallback-copy">Скопировать текст</button>
+            <a class="btn btn-ghost" id="fallback-dm" href="#" target="_blank" rel="noopener" hidden>Открыть чат в Mattermost ↗</a>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="submit-btn">
+          <span class="mono">git push --rsvp</span>
+        </button>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <div class="done-ico" aria-hidden="true">🎄</div>
+        <h3 id="done-title">Ответ отправлен!</h3>
+        <p id="done-text" class="muted"></p>
+        <pre class="done-log mono" id="done-log"></pre>
+        <button class="btn btn-ghost" type="button" id="again-btn">Изменить ответ</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<svg class="drifts" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+  <path class="d1" d="M0 40 C180 0 320 70 520 40 S900 0 1080 38 S1340 10 1440 30 V110 H0Z"/>
+  <path class="d2" d="M0 66 C200 30 380 90 600 62 S980 30 1180 64 S1380 50 1440 56 V110 H0Z"/>
+  <path class="d3" d="M0 88 C240 62 420 104 680 84 S1060 64 1260 88 S1400 84 1440 82 V110 H0Z"/>
+</svg>
+<footer class="foot">
+  <p>Организатор — <b>Департамент информационных технологий</b> · вопросы по доб.&nbsp;198</p>
+  <p class="muted mono">АО «ВЕРТЕКС» · build 2026.12 · made with 🎄 by ДИТ</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

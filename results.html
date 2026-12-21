@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ответы · НГ-корпоратив ДИТ</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05100c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="results.css">
+</head>
+<body class="results-page">
+<div class="garland" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">V</span>
+    <span class="brand-name">ВЕРТЕКС <span class="muted">/ ДИТ</span></span>
+  </div>
+  <span class="status"><span class="dot"></span><span id="updated">admin · results</span></span>
+</header>
+
+<main class="res">
+  <!-- вход -->
+  <section class="panel login" id="login">
+    <p class="eyebrow">// GET /results</p>
+    <h1 class="res-h1">Ответы на приглашение 🎄</h1>
+    <p class="muted">Страница только для организаторов. Введи пароль (ADMIN_KEY).</p>
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label for="admin-key">Пароль</label>
+        <input id="admin-key" type="text" class="mono" spellcheck="false" autocomplete="off" required>
+      </div>
+      <label class="check"><input type="checkbox" id="remember" checked> Запомнить на этом устройстве</label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit"><span class="mono">sudo show --results</span></button>
+    </form>
+  </section>
+
+  <!-- результаты -->
+  <section id="app" hidden>
+    <div class="res-head">
+      <div>
+        <p class="eyebrow">// НГ-корпоратив ДИТ · 25.12.2026, 14:00</p>
+        <h1 class="res-h1">Ответы на приглашение</h1>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="refresh-btn" type="button">↻ Обновить</button>
+        <button class="btn btn-ghost" id="csv-btn" type="button">⬇ Excel (CSV)</button>
+        <button class="btn btn-ghost" id="logout-btn" type="button">Выйти</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi kpi-yes"><span>✅ Придут</span><b id="k-yes">0</b></div>
+      <div class="kpi kpi-maybe"><span>🤔 Думают</span><b id="k-maybe">0</b></div>
+      <div class="kpi kpi-no"><span>❌ Не смогут</span><b id="k-no">0</b></div>
+      <div class="kpi"><span>👥 Ответили</span><b id="k-people">0</b><small id="k-subs"></small></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i class="bar-yes" id="bar-yes"></i><i class="bar-maybe" id="bar-maybe"></i><i class="bar-no" id="bar-no"></i></div>
+
+    <div class="panel table-panel">
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Фильтр">
+          <button type="button" class="chip is-on" data-f="all">Все</button>
+          <button type="button" class="chip" data-f="yes">✅ Придут</button>
+          <button type="button" class="chip" data-f="maybe">🤔 Думают</button>
+          <button type="button" class="chip" data-f="no">❌ Не смогут</button>
+        </div>
+        <input type="text" id="search" placeholder="Поиск по имени, отделу, комментарию…" aria-label="Поиск">
+        <label class="check"><input type="checkbox" id="history"> История (все отправки)</label>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Время</th><th>Фамилия и имя</th><th>Отдел</th><th>Ответ</th><th>Комментарий</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>Пока пусто. Ответы появятся здесь сразу после отправки (иногда с задержкой до минуты).</p>
+      </div>
+    </div>
+
+
+    <p class="error-banner" id="app-error" role="alert" hidden></p>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
