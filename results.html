@@ -68,12 +68,12 @@
           <button type="button" class="chip" data-f="maybe">🤔 Думают</button>
           <button type="button" class="chip" data-f="no">❌ Не смогут</button>
         </div>
-        <input type="text" id="search" placeholder="Поиск по имени, отделу, комментарию…" aria-label="Поиск">
+        <input type="text" id="search" placeholder="Поиск по имени…" aria-label="Поиск">
         <label class="check"><input type="checkbox" id="history"> История (все отправки)</label>
       </div>
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th>Время</th><th>Фамилия и имя</th><th>Отдел</th><th>Ответ</th><th>Комментарий</th><th></th></tr></thead>
+          <thead><tr><th>Время</th><th>Фамилия и имя</th><th>Ответ</th><th></th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
         <p class="empty" id="empty" hidden>Пока пусто. Ответы появятся здесь сразу после отправки (иногда с задержкой до минуты).</p>
