@@ -101,7 +101,7 @@
     var el = document.getElementById("term");
     if (!el) return;
     var lines = [
-      [["t-prompt", "dit@vertex:~$ "], ["", "sudo ./celebrate --year 2027"]],
+      [["t-prompt", "dit@vertex.spb.ru:~$ "], ["", "sudo ./celebrate --year 2027"]],
       [["t-dim", "→ наряжаем ёлку... 🎄 гирлянда подключена"]],
       [["t-dim", "→ загрузка праздничного настроения... 100%"]],
       [["t-ok", "[ OK ] "], ["", "Дата:   25.12.2026, пятница"]],
@@ -354,7 +354,7 @@
       document.getElementById("done-log").textContent =
         "$ git push --rsvp\n" +
         "Enumerating guests: done.\n" +
-        "To " + (CONFIG.mode === "direct" || CONFIG.mode === "server" ? "mattermost" : "telegram") + "://dit/new-year-2027\n" +
+        "To git@vertex.spb.ru:dit/new-year-2027.git\n" +
         " * [new answer]  " + data.attend + " -> " + CONFIG.organizer + (j && /^\d+$/.test(String(j.id)) ? "  (#" + j.id + ")" : "");
       form.hidden = true;
       done.hidden = false;
@@ -400,4 +400,86 @@
       if (now - start < 3500) requestAnimationFrame(frame); else c.remove();
     })(start);
   }
+})();
+
+/* ---------- пошаговый режим: 1 Когда → 2 Дресс-код → 3 Лотерея → 4 Ответ ---------- */
+(function () {
+  var steps = [].slice.call(document.querySelectorAll(".step"));
+  var nav = document.getElementById("steps"), bar = document.getElementById("step-nav");
+  if (steps.length < 2 || !nav || !bar) return;
+  var dots = [].slice.call(nav.querySelectorAll("[data-go]"));
+  var prev = document.getElementById("step-prev"), next = document.getElementById("step-next");
+  var count = document.getElementById("step-count"), fill = document.getElementById("steps-fill");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SEEN = "vertex-ny-steps-seen";
+  var cur = -1, maxSeen = 0;
+
+  // кто уже отвечал или всё просмотрел — может сразу прыгать по шагам
+  try {
+    if (localStorage.getItem("vertex-ny-2027-rsvp")) maxSeen = steps.length - 1;
+    maxSeen = Math.max(maxSeen, Number(localStorage.getItem(SEEN)) || 0);
+  } catch (e) {}
+
+  document.documentElement.classList.add("has-steps");
+  nav.hidden = false; bar.hidden = false;
+  document.body.appendChild(bar); // поверх сугробов и подвала (вне слоя main)
+
+  function go(i, fromUser) {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    if (i === cur) return;
+    var back = i < cur;
+    steps.forEach(function (s, k) {
+      s.classList.toggle("is-active", k === i);
+      s.classList.toggle("is-back", k === i && back);
+    });
+    cur = i;
+    if (i > maxSeen) { maxSeen = i; try { localStorage.setItem(SEEN, String(maxSeen)); } catch (e) {} }
+    dots.forEach(function (d, k) {
+      d.disabled = k > maxSeen;
+      d.classList.toggle("is-done", k !== i && k <= maxSeen && k < steps.length - 1);
+      if (k === i) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+    });
+    fill.style.width = ((i + 1) / steps.length * 100) + "%";
+    count.textContent = (i + 1) + " / " + steps.length;
+    prev.hidden = i === 0;
+    var last = i === steps.length - 1;
+    next.style.display = last ? "none" : "";
+    if (!last) next.textContent = (steps[i].getAttribute("data-next") || "Далее") + " →";
+    if (fromUser) {
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (last) setTimeout(function () { var n = document.getElementById("f-name"); if (n && !n.value && matchMedia("(min-width: 700px)").matches) n.focus({ preventScroll: true }); }, 450);
+    }
+  }
+
+  next.addEventListener("click", function () { go(cur + 1, true); });
+  prev.addEventListener("click", function () { go(cur - 1, true); });
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { if (k <= maxSeen) go(k, true); }); });
+
+  // клавиши ← →
+  document.addEventListener("keydown", function (e) {
+    if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;
+    if (e.key === "ArrowRight" && cur < steps.length - 1) go(cur + 1, true);
+    if (e.key === "ArrowLeft" && cur > 0) go(cur - 1, true);
+  });
+
+  // свайп влево/вправо на телефоне
+  var sx = null, sy = 0;
+  document.addEventListener("touchstart", function (e) {
+    var t = e.target;
+    if (t.closest && t.closest("input, textarea, .term-body, .fallback")) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    if (dx < 0 && cur < steps.length - 1) go(cur + 1, true);
+    if (dx > 0 && cur > 0) go(cur - 1, true);
+  }, { passive: true });
+
+  // кто уже отвечал — сразу к форме (там подставлен прошлый ответ); остальные — с начала
+  var answered = false;
+  try { answered = !!localStorage.getItem("vertex-ny-2027-rsvp"); } catch (e) {}
+  go(answered ? steps.length - 1 : 0, false);
 })();

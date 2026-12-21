@@ -25,12 +25,21 @@
     </span>
     <span class="brand-name">ВЕРТЕКС <span class="muted">/ ДИТ</span></span>
   </div>
-  <span class="status"><span class="dot"></span>ny-2027 · online</span>
+  <span class="status"><span class="dot"></span>vertex.spb.ru · online</span>
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero">
+  <!-- шаги: показываются, когда работает JS (иначе страница просто длинная) -->
+  <nav class="steps" id="steps" aria-label="Шаги приглашения" hidden>
+    <button type="button" data-go="0"><i>1</i><span>Когда</span></button>
+    <button type="button" data-go="1"><i>2</i><span>Дресс-код</span></button>
+    <button type="button" data-go="2"><i>3</i><span>Лотерея</span></button>
+    <button type="button" data-go="3"><i>4</i><span>Ответ</span></button>
+    <b class="steps-bar" aria-hidden="true"><b id="steps-fill"></b></b>
+  </nav>
+
+  <!-- 1. HERO -->
+  <section class="hero step" data-step="0" data-next="Дресс-код">
     <svg class="tree" viewBox="0 0 200 232" role="img" aria-label="Новогодняя ёлка">
       <polygon class="t1" points="100,100 26,190 174,190"/>
       <polygon class="t2" points="100,60 42,138 158,138"/>
@@ -56,7 +65,7 @@
     <p class="lead">Встречаемся <b>25&nbsp;декабря 2026 года в&nbsp;14:00</b> — очень ждём каждого из&nbsp;вас, чтобы зарядиться праздничным настроением.</p>
 
     <div class="terminal" role="img" aria-label="Терминал: 25 декабря 2026, 14:00, дресс-код — новогодний костюм, беспроигрышная лотерея">
-      <div class="term-bar"><i></i><i></i><i></i><span>dit@vertex: ~/new-year</span></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>dit@vertex.spb.ru: ~/new-year</span></div>
       <pre class="term-body" id="term"></pre>
     </div>
 
@@ -68,15 +77,15 @@
     </div>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="#rsvp">Подтвердить участие <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary no-steps" href="#rsvp">Подтвердить участие <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="invite.ics" download>＋ В календарь</a>
     </div>
   </section>
 
   <div class="divider" aria-hidden="true">❄ 🎄 ❄</div>
 
-  <!-- DRESS CODE -->
-  <section class="dress" id="dress">
+  <!-- 2. DRESS CODE -->
+  <section class="dress step" id="dress" data-step="1" data-next="Лотерея">
     <div class="dress-head">
       <span class="badge-warn">REQUIRED</span>
       <h2>Дресс-код: новогодний костюм</h2>
@@ -89,7 +98,10 @@
       <article class="lvl"><span class="lvl-n">lvl 3</span><span class="lvl-ico" aria-hidden="true">🎭</span><h3>Маска</h3><p>Режим инкогнито, но все всё равно узнают.</p></article>
       <article class="lvl lvl-max"><span class="lvl-n">lvl 99</span><span class="lvl-ico" aria-hidden="true">🎅</span><h3>Полный образ</h3><p>Major-версия. Дед Мороз, Снегурочка, ёлка — без ограничений.</p></article>
     </div>
+  </section>
 
+  <!-- 3. ЛОТЕРЕЯ -->
+  <section class="prize step" id="prize" data-step="2" data-next="Ответить">
     <div class="lottery">
       <span class="lottery-ico" aria-hidden="true">🎁</span>
       <div>
@@ -97,10 +109,20 @@
         <p>Для всех, кто придёт в костюме, проведём лотерею с классными подарками. Костюм = билет. Проигравших нет — это не баг, это фича.</p>
       </div>
     </div>
+
+    <div class="recap">
+      <p class="eyebrow">// git diff --stat</p>
+      <ul>
+        <li><span aria-hidden="true">📅</span><b>25 декабря 2026, 14:00</b></li>
+        <li><span aria-hidden="true">🎭</span>Приходи в&nbsp;новогоднем костюме — хватит даже мишуры</li>
+        <li><span aria-hidden="true">🎁</span>Костюм = билет в&nbsp;беспроигрышную лотерею</li>
+      </ul>
+      <p class="muted">Осталось ответить, придёшь ли ты. Это последний шаг.</p>
+    </div>
   </section>
 
-  <!-- RSVP -->
-  <section class="rsvp" id="rsvp">
+  <!-- 4. RSVP -->
+  <section class="rsvp step" id="rsvp" data-step="3">
     <div class="panel">
       <p class="eyebrow">// POST /api/rsvp</p>
       <h2>Ты с нами?</h2>
@@ -147,6 +169,12 @@
       </div>
     </div>
   </section>
+
+  <div class="step-nav" id="step-nav" hidden>
+    <button type="button" class="btn btn-ghost" id="step-prev">← Назад</button>
+    <span class="step-count mono" id="step-count">1 / 4</span>
+    <button type="button" class="btn btn-primary" id="step-next">Далее →</button>
+  </div>
 </main>
 
 <svg class="drifts" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
