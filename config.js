@@ -11,7 +11,7 @@ window.NY_CONFIG = {
   mode: "google",
 
   // ↓ для mode: "google" — адрес веб-приложения Apps Script (заканчивается на /exec)
-  googleUrl: "https://script.google.com/macros/s/ВАШ_ID/exec",
+  googleUrl: "https://script.google.com/macros/s/AKfycbx7xUL6lra-F6B-UVEh-1NnIr_wqSyE2EziPGB1tq2KjvttDwWt2nJXvwCQQu6p7nj2/exec",
 
   // ↓ для mode: "proxy" — адрес воркера из Cloudflare (вида https://ny-dit.<имя>.workers.dev)
   proxyUrl: "https://ny-dit.ВАШЕ_ИМЯ.workers.dev",
