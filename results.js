@@ -138,7 +138,7 @@
     list = list.filter(function (r) {
       if (state.filter !== "all" && r.attend !== state.filter) return false;
       if (!q) return true;
-      return personKey([r.name, r.dept, r.comment].join(" ")).indexOf(q) !== -1;
+      return personKey(r.name).indexOf(q) !== -1;
     });
 
     var tb = $("rows");
@@ -154,12 +154,10 @@
       var n = td(tr, r.name, "t-name");
       if (isOld) tag(n, "старый", "tag-old");
       else if (lm.count[k] > 1) tag(n, "менял ×" + lm.count[k], "tag-changed");
-      td(tr, r.dept || "", "", "Отдел: ");
       var a = td(tr, "", "");
       var b = document.createElement("span");
       b.className = "badge badge-" + r.attend; b.textContent = LABEL[r.attend] || r.attend;
       a.appendChild(b);
-      td(tr, r.comment || "", "t-comment", "💬 ");
       var d = td(tr, "", "t-del");
       var del = document.createElement("button");
       del.type = "button"; del.className = "del"; del.title = "Удалить ответ"; del.textContent = "🗑";
@@ -209,9 +207,9 @@
   $("csv-btn").addEventListener("click", function () {
     var lm = latestMap(state.rows);
     var src = state.history ? state.rows : Object.keys(lm.latest).map(function (k) { return lm.latest[k]; });
-    var head = ["Время", "Фамилия и имя", "Отдел", "Ответ", "Комментарий"];
+    var head = ["Время", "Фамилия и имя", "Ответ"];
     var lines = [head].concat(src.sort(function (a, b) { return a.ts - b.ts; }).map(function (r) {
-      return [r.time, r.name, r.dept, CSV_LABEL[r.attend], r.comment];
+      return [r.time, r.name, CSV_LABEL[r.attend]];
     })).map(function (cols) {
       return cols.map(function (v) {
         v = String(v == null ? "" : v);
