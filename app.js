@@ -10,7 +10,7 @@
     apiUrl: (C.mode === "proxy" ? C.proxyUrl : C.mode === "google" ? C.googleUrl : C.apiUrl) || "api/rsvp",
     webhook: C.mattermostWebhook || "",
     channel: C.mattermostChannel || "",
-    dmLink: C.mattermostDmLink || "",
+    dmLink: C.organizerChatLink || C.mattermostDmLink || "",
     organizer: C.organizerName || "организатору"
   };
 
@@ -188,7 +188,7 @@
     try {
       var saved = JSON.parse(localStorage.getItem(KEY) || "null");
       if (saved) {
-        ["name", "dept", "comment"].forEach(function (k) {
+        ["name"].forEach(function (k) {
           if (saved[k] && F(k)) F(k).value = saved[k];
         });
         if (saved.attend) {
@@ -210,9 +210,7 @@
       clearInvalid();
       var data = {
         name: F("name").value.trim().replace(/\s+/g, " "),
-        dept: F("dept").value.trim(),
         attend: (form.querySelector('input[name="attend"]:checked') || {}).value || "",
-        comment: F("comment").value.trim(),
         website: F("website").value,
         key: ACCESS_KEY
       };
@@ -298,15 +296,12 @@
         "#### 🎄 Новый ответ на приглашение · НГ-корпоратив ДИТ",
         "| | |", "|:--|:--|",
         "| **Кто** | " + md(d.name) + " |",
-        "| **Отдел** | " + md(d.dept) + " |",
         "| **Ответ** | " + LABEL[d.attend] + " |"
       ];
-      rows.push("| **Комментарий** | " + md(d.comment) + " |");
       return rows.join("\n");
     }
     function plainMessage(d) {
-      return "🎄 НГ-корпоратив ДИТ\n" + d.name + (d.dept ? " (" + d.dept + ")" : "") + ": " + LABEL[d.attend] +
-        (d.comment ? "\nКомментарий: " + d.comment : "");
+      return "🎄 НГ-корпоратив ДИТ\n" + d.name + ": " + LABEL[d.attend];
     }
     function sendDirect(d, ctrl) {
       if (d.website) return Promise.resolve({});               // бот — молча «успех»
@@ -331,7 +326,7 @@
       if (!box) return;
       document.getElementById("fallback-text").textContent = plainMessage(d);
       var dm = document.getElementById("fallback-dm");
-      if (CONFIG.dmLink && !/КОМАНДА|ЛОГИН/.test(CONFIG.dmLink)) { dm.href = CONFIG.dmLink; dm.hidden = false; } else { dm.hidden = true; }
+      if (CONFIG.dmLink && !/КОМАНДА|ЛОГИН|ВАШ/.test(CONFIG.dmLink)) { dm.href = CONFIG.dmLink; dm.hidden = false; } else { dm.hidden = true; }
       box.hidden = false;
     }
     var copyBtn = document.getElementById("fallback-copy");
@@ -359,7 +354,7 @@
       document.getElementById("done-log").textContent =
         "$ git push --rsvp\n" +
         "Enumerating guests: done.\n" +
-        "To mattermost://dit/new-year-2027\n" +
+        "To " + (CONFIG.mode === "direct" || CONFIG.mode === "server" ? "mattermost" : "telegram") + "://dit/new-year-2027\n" +
         " * [new answer]  " + data.attend + " -> " + CONFIG.organizer + (j && /^\d+$/.test(String(j.id)) ? "  (#" + j.id + ")" : "");
       form.hidden = true;
       done.hidden = false;
