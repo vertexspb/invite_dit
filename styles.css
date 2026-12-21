@@ -392,3 +392,76 @@ textarea { resize: vertical; min-height: 84px; }
 .fallback pre { margin: 0 0 12px; padding: 12px; border-radius: 8px; background: rgba(2,8,5,.7); white-space: pre-wrap; font-size: 13px; color: var(--text); user-select: all; }
 .fallback-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .fallback-btns .btn { padding: 10px 16px; font-size: 14px; }
+
+/* ---------- итоговая плашка на шаге «Лотерея» ---------- */
+.prize { padding: 24px 0 8px; }
+.recap { max-width: 640px; margin: 22px auto 0; padding: 22px 26px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); }
+.recap .eyebrow { margin: 0 0 10px; }
+.recap ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.recap li { display: flex; gap: 12px; align-items: baseline; font-size: 17px; }
+.recap li span { font-size: 20px; }
+.recap .muted { margin: 0; font-size: 14px; }
+
+/* =========================================================
+   ПОШАГОВЫЙ РЕЖИМ (включается из app.js классом .has-steps)
+   ========================================================= */
+.steps, .step-nav { display: none; }
+.has-steps .no-steps, .has-steps .divider { display: none; }
+.has-steps .step { display: none; }
+.has-steps .step.is-active { display: block; animation: step-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.has-steps .step.is-back { animation-name: step-back; }
+@keyframes step-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes step-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+.has-steps .steps {
+  position: relative; z-index: 4;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  max-width: 640px; margin: 18px auto 0; padding: 10px 10px 14px;
+  border-radius: 16px; border: 1px solid var(--line);
+  background: rgba(6, 18, 13, .82); backdrop-filter: blur(10px);
+}
+.steps button {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 4px 2px; border: 0; background: none; color: var(--muted);
+  font: 600 12.5px/1.2 var(--sans); cursor: pointer; border-radius: 10px;
+}
+.steps button:disabled { cursor: default; opacity: .45; }
+.steps button i {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  font: 700 13px var(--mono); font-style: normal;
+  border: 1.5px solid var(--line); background: rgba(255,255,255,.03); transition: .25s;
+}
+.steps button.is-done i { background: rgba(var(--brand-rgb), .18); border-color: var(--brand); color: var(--brand-hi); }
+.steps button.is-done i::before { content: "✓"; }
+.steps button.is-done i { font-size: 0; } .steps button.is-done i::before { font-size: 14px; }
+.steps button[aria-current="step"] { color: var(--text); }
+.steps button[aria-current="step"] i { background: var(--brand); border-color: var(--brand-hi); color: #fff; box-shadow: 0 0 18px rgba(var(--brand-rgb), .6); font-size: 13px; }
+.steps button[aria-current="step"] i::before { content: none; }
+.steps button:focus-visible { outline: 2px solid var(--brand-hi); outline-offset: 2px; }
+.steps-bar { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+.steps-bar b { display: block; height: 100%; width: 25%; border-radius: 3px; background: linear-gradient(90deg, var(--brand), var(--gold)); transition: width .4s ease; }
+
+.has-steps .step-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px max(16px, calc((100vw - 640px) / 2)) calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(5,16,12,0), rgba(5,16,12,.94) 35%);
+  backdrop-filter: blur(2px);
+}
+.has-steps .foot { padding-bottom: 96px; }
+.step-nav .btn { padding: 13px 20px; font-size: 15px; }
+.step-nav .btn[hidden] { display: inline-flex; visibility: hidden; }
+.step-count { color: var(--muted); font-size: 13px; }
+.has-steps .rsvp { padding-bottom: 8px; }
+.has-steps .dress, .has-steps .prize { padding-top: 28px; }
+
+@media (max-width: 560px) {
+  .has-steps .steps { margin-top: 12px; }
+  .steps button span { font-size: 11px; }
+  .has-steps .hero .terminal { display: none; }   /* на телефоне шаг 1 — без длинного терминала */
+  .has-steps .hero { padding: 14px 0 12px; }
+  .has-steps .tree { width: 118px; }
+  .step-nav .btn { padding: 13px 16px; }
+  .recap { padding: 18px; }
+  .recap li { font-size: 15.5px; }
+}

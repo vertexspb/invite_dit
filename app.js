@@ -407,6 +407,11 @@
   var steps = [].slice.call(document.querySelectorAll(".step"));
   var nav = document.getElementById("steps"), bar = document.getElementById("step-nav");
   if (steps.length < 2 || !nav || !bar) return;
+  // если загрузился старый styles.css без стилей шагов — остаёмся в обычном режиме (длинная страница)
+  var probe = document.createElement("div"); probe.className = "steps"; probe.style.position = "absolute";
+  document.body.appendChild(probe);
+  var cssOk = getComputedStyle(probe).display === "none"; probe.remove();
+  if (!cssOk) return;
   var dots = [].slice.call(nav.querySelectorAll("[data-go]"));
   var prev = document.getElementById("step-prev"), next = document.getElementById("step-next");
   var count = document.getElementById("step-count"), fill = document.getElementById("steps-fill");
